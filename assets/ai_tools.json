@@ -1,0 +1,13 @@
+
+[
+  {
+    "name": "Gemini",
+    "url": "https://gemini.google.com/",
+    "quotaReached": false
+  },
+  {
+    "name": "ChatGPT",
+    "url": "https://chat.openai.com/",
+    "quotaReached": false
+  }
+]
