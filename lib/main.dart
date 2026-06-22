@@ -16,12 +16,20 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => AIToolProvider(),
       child: MaterialApp(
-        title: 'AI Hub',
+        title: 'Hub AI',
         theme: ThemeData(
+          brightness: Brightness.light,
           primarySwatch: Colors.blue,
         ),
+        darkTheme: ThemeData(
+          brightness: Brightness.dark,
+          primarySwatch: Colors.blue,
+          useMaterial3: true,
+        ),
+        themeMode: ThemeMode.system,
         home: const HomeScreen(),
       ),
     );
   }
 }
+

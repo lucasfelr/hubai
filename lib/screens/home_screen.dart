@@ -72,9 +72,16 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 onTap: () async {
-                  final Uri uri = Uri.parse(aiTool.url);
+                  final String url = aiTool.url.startsWith('http') ? aiTool.url : 'https://${aiTool.url}';
+                  final Uri uri = Uri.parse(url);
                   if (await canLaunchUrl(uri)) {
-                    await launchUrl(uri);
+                    await launchUrl(uri, mode: LaunchMode.inAppWebView);
+                  } else {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Could not launch $url')),
+                      );
+                    }
                   }
                 },
               );
@@ -85,3 +92,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
